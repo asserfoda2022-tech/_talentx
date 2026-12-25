@@ -29,28 +29,59 @@ class HomeScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        const Align(
+            alignment: AlignmentDirectional.centerEnd, child: BrandMark()),
+        const SizedBox(height: 8),
         Text(
             tr('أهلًا ${td(u.name).split(' ').first} 👋',
                 'Hi ${td(u.name).split(' ').first} 👋'),
+            textAlign: TextAlign.center,
             style: Theme.of(context)
                 .textTheme
-                .headlineSmall
-                ?.copyWith(fontWeight: FontWeight.bold)),
-        Text(tr('كل موهبة تستحق فرصة', 'Every talent deserves a chance')),
-        const SizedBox(height: 14),
+                .headlineMedium
+                ?.copyWith(fontWeight: FontWeight.w800)),
+        Text(tr('كل موهبة تستحق فرصة', 'Every talent deserves a chance'),
+            textAlign: TextAlign.center),
+        const SizedBox(height: 16),
         Card(
+          color: const Color(0xFF1E2F5C),
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(tr('مستوى التطور', 'Development level'),
-                    style: TextStyle(fontWeight: FontWeight.bold)),
-                const SizedBox(height: 10),
-                ScoreBar(
-                    label: tr('تقدمك العام', 'Your overall progress'),
-                    value: progress,
-                    icon: Icons.trending_up),
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold)),
+                const SizedBox(height: 16),
+                Row(children: [
+                  SizedBox(
+                    width: 84,
+                    height: 84,
+                    child: Stack(fit: StackFit.expand, children: [
+                      CircularProgressIndicator(
+                        value: (progress / 100).clamp(0.0, 1.0),
+                        strokeWidth: 7,
+                        color: const Color(0xFFE0A458),
+                        backgroundColor: Colors.white24,
+                      ),
+                      Center(
+                          child: Text('${progress.round()}%',
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.bold))),
+                    ]),
+                  ),
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: Text(tr('تقدمك العام', 'Your overall progress'),
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 16)),
+                  ),
+                ]),
               ],
             ),
           ),
