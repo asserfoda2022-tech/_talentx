@@ -40,6 +40,7 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
             : tr('اكتشاف المواهب', 'Talent discovery')),
         automaticallyImplyLeading: !widget.onboarding,
         actions: [
+          const BrandMark(),
           if (widget.onboarding)
             TextButton(
               onPressed: () => context.read<AppState>().completeOnboarding(),
@@ -52,7 +53,10 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            LinearProgressIndicator(value: (_index + 1) / kQuestions.length),
+            LinearProgressIndicator(
+                value: (_index + 1) / kQuestions.length,
+                minHeight: 7,
+                borderRadius: BorderRadius.circular(8)),
             const SizedBox(height: 6),
             Text(
                 tr('سؤال ${_index + 1} من ${kQuestions.length}',
@@ -143,6 +147,7 @@ class _ResultView extends StatelessWidget {
       appBar: AppBar(
         title: Text(tr('نتيجة التقييم', 'Assessment result')),
         automaticallyImplyLeading: !onboarding,
+        actions: const [BrandMark()],
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -156,10 +161,16 @@ class _ResultView extends StatelessWidget {
             icon: Icons.lightbulb,
           ),
           for (final e in sorted)
-            ScoreBar(
-                label: categoryById(e.key).name,
-                value: e.value,
-                icon: categoryById(e.key).icon),
+            Card(
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                child: ScoreBar(
+                    label: categoryById(e.key).name,
+                    value: e.value,
+                    icon: categoryById(e.key).icon),
+              ),
+            ),
           const SizedBox(height: 20),
           FilledButton(
             onPressed: () {
