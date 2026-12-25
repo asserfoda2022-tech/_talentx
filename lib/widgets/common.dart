@@ -8,6 +8,26 @@ import '../data/resources.dart';
 import '../state/app_state.dart';
 import '../l10n/tr.dart';
 
+/// "TalentX" wordmark shown at the top of screens.
+class BrandMark extends StatelessWidget {
+  const BrandMark({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+        padding: EdgeInsetsDirectional.only(end: 8),
+        child: Text.rich(
+          TextSpan(text: 'Talent', children: [
+            TextSpan(text: 'X', style: TextStyle(color: Color(0xFF2F62B5))),
+          ]),
+          textDirection: TextDirection.ltr,
+          style: TextStyle(
+              color: Color(0xFF15234A),
+              fontSize: 20,
+              fontWeight: FontWeight.w800),
+        ),
+      );
+}
+
 class SectionTitle extends StatelessWidget {
   final String text;
   final Widget? trailing;
